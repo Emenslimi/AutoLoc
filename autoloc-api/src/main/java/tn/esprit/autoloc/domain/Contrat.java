@@ -26,14 +26,10 @@ public class Contrat {
     private BigDecimal montantTotal;
     private Boolean valide;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_reservation", unique = true)
     private Reservation reservation;
 
-    @ManyToOne
-    @JoinColumn(name = "id_employe")
-    private Employe employe;
-
-    @OneToMany(mappedBy = "contrat")
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Paiement> paiements;
 }

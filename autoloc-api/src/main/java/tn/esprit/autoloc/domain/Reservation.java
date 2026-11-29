@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
-import java.util.List;
 
 @Entity
 @Table(name = "reservation")
@@ -27,26 +26,14 @@ public class Reservation {
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_client")
     private Client client;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_vehicule")
     private Vehicule vehicule;
 
-    @ManyToOne
-    @JoinColumn(name = "id_agence")
-    private Agence agence;
-
-    @ManyToMany
-    @JoinTable(
-            name = "reservation_equipement",
-            joinColumns = @JoinColumn(name = "id_reservation"),
-            inverseJoinColumns = @JoinColumn(name = "id_equipement")
-    )
-    private List<Equipement> equipements;
-
-    @OneToOne(mappedBy = "reservation")
+    @OneToOne(mappedBy = "reservation", fetch = FetchType.LAZY)
     private Contrat contrat;
 }

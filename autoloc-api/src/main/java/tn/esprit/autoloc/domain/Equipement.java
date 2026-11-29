@@ -22,9 +22,6 @@ public class Equipement {
 
     private String libelle;
 
-    @ManyToMany(mappedBy = "equipements")
+    @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
     private List<Vehicule> vehicules;
-
-    @ManyToMany(mappedBy = "equipements")
-    private List<Reservation> reservations;
 }
