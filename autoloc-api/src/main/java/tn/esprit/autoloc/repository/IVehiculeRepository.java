@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
@@ -35,4 +37,10 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
 
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    @Query("SELECT v.agence.idAgence, COUNT(v) FROM Vehicule v WHERE v.agence IS NOT NULL GROUP BY v.agence.idAgence")
+    List<Object[]> countVehiculesByAgence();
 }
